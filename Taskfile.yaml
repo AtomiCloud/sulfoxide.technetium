@@ -1,0 +1,34 @@
+version: '3'
+
+vars:
+  TF: tofu
+
+includes:
+  setup: tasks/Taskfile.setup.yaml
+
+  nitroso:tin:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/nitroso/tin
+  nitroso:argon:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/nitroso/argon
+  nitroso:helium:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/nitroso/helium
+  nitroso:zinc:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/nitroso/zinc
+
+tasks:
+  kubectl:
+    desc: Generate kubeconfig
+    cmds:
+      - ./scripts/local/update-kubectl.sh
+  sync:
+    desc: Sync static and secrets
+    cmds:
+      - ./scripts/local/sync.sh
