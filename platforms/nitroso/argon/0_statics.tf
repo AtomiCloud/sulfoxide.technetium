@@ -8,6 +8,8 @@ locals {
     aws           = "ap-southeast-1"
   }
 
+  infisical_org_id = "d45d5d15-cdde-4a47-ba22-fbd34657732e"
+
   cloudflare = {
     account_id        = "177aa484a66427793543c5e958f8d020"
     warp_policy_id    = "55971cbe-2ddf-4c30-b504-abbb901a0600"
@@ -49,6 +51,37 @@ locals {
   }
 
   platforms = {
+
+    ester = {
+      name = "Ester"
+      slug = "ester"
+
+      services = {
+        argon = {
+          name        = "KKMO Landing Page"
+          slug        = "argon"
+          description = "Landing page for KKMO"
+        }
+
+        helium = {
+          name        = "KKMO Web App"
+          slug        = "helium"
+          description = "KKMO Web Application, the web equivalent of the KKMO Mobile"
+        }
+
+        neon = {
+          name        = "KKMO Mobile App"
+          slug        = "neon"
+          description = "KKMO Mobile Application, the mobile equivalent of the KKMO Web"
+        }
+
+        zinc = {
+          name        = "KKMO API"
+          slug        = "zinc"
+          description = "REST API for KKMO"
+        }
+      }
+    }
 
     nitroso = {
       name = "Nitroso"

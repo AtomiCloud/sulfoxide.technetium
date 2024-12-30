@@ -6,6 +6,11 @@ vars:
 includes:
   setup: tasks/Taskfile.setup.yaml
 
+  ester:argon:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/ester/argon
+
   nitroso:tin:
     taskfile: tasks/Taskfile.landscape.yaml
     vars:
