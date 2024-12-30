@@ -29,14 +29,9 @@ variable "max_cpu" {
   default = 1
 }
 
-variable "history_retention_seconds" {
-  type    = number
-  default = 86400
-}
-
-variable "pg_version" {
-  default = 16
-  type    = number
+variable "project_id" {
+  type = string
+  description = "Neon Project ID"
 }
 
 variable "suspend" {

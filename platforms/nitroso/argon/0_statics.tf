@@ -8,6 +8,7 @@ locals {
     aws           = "ap-southeast-1"
   }
 
+  neon_org_id = "org-polished-math-85198882"
   infisical_org_id = "d45d5d15-cdde-4a47-ba22-fbd34657732e"
 
   cloudflare = {
@@ -121,16 +122,17 @@ locals {
           slug        = "sos"
           description = "Secrets of other infisical secrets"
         }
-        terraform = {
-          name        = "Terraform"
-          slug        = "terraform"
-          description = "Terraform"
-        }
         tofu = {
           name        = "Tofu"
           slug        = "tofu"
           description = "IaC for AtomiCloud"
         }
+        technetium = {
+          name        = "Technetium"
+          slug        = "technetium"
+          description = "IaC for L2 Components for AtomiCloud"
+        }
+
         argocd = {
           name        = "ArgoCD"
           slug        = "helium"
