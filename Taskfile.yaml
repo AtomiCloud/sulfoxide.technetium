@@ -34,6 +34,11 @@ includes:
     vars:
       DIR: platforms/nitroso/zinc
 
+  # sulfone
+  sulfone:zinc:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/sulfone/zinc
 
 tasks:
   kubectl:
