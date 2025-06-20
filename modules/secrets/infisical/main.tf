@@ -13,13 +13,13 @@ resource "infisical_project_environment" "this" {
 
 resource "infisical_identity" "this" {
   for_each = var.store_service_token ? var.landscapes : {}
-  name   = "${each.key}-${var.platform}-${var.service}"
-  role   = "member"
-  org_id = var.infisical_org_id
+  name     = "${each.key}-${var.platform}-${var.service}"
+  role     = "member"
+  org_id   = var.infisical_org_id
 }
 
 resource "infisical_project_identity" "self" {
-  for_each = var.store_service_token ? var.landscapes : {}
+  for_each    = var.store_service_token ? var.landscapes : {}
   project_id  = infisical_project.this.id
   identity_id = infisical_identity.this[each.key].id
   roles = [
@@ -45,13 +45,13 @@ resource "infisical_project_identity_specific_privilege" "self" {
 }
 
 resource "infisical_identity_universal_auth" "self" {
-  for_each = var.store_service_token ? var.landscapes : {}
+  for_each    = var.store_service_token ? var.landscapes : {}
   identity_id = infisical_project_identity.self[each.key].identity_id
 }
 
 resource "infisical_identity_universal_auth_client_secret" "self" {
-  depends_on = [infisical_identity_universal_auth.self]
-  for_each = var.store_service_token ? var.landscapes : {}
+  depends_on  = [infisical_identity_universal_auth.self]
+  for_each    = var.store_service_token ? var.landscapes : {}
   identity_id = infisical_project_identity.self[each.key].identity_id
   description = "Universal Auth Client Secret for ${each.key}"
 }
@@ -59,8 +59,8 @@ resource "infisical_identity_universal_auth_client_secret" "self" {
 # secrets
 data "infisical_projects" "sos_project" {
   depends_on = [infisical_project.this]
-  count = var.store_service_token ? 1 : 0
-  slug  = var.sos_project
+  count      = var.store_service_token ? 1 : 0
+  slug       = var.sos_project
 }
 
 resource "infisical_secret" "id" {

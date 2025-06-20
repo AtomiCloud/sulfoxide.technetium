@@ -1,7 +1,7 @@
 locals {
 
   platform = local.platforms.nitroso
-  service = local.platforms.nitroso.services.argon
+  service  = local.platforms.nitroso.services.argon
 
   sos_project = "${local.platforms.sulfoxide.slug}-${local.platforms.sulfoxide.services.sos.slug}"
 }

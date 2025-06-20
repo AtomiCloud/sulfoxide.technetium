@@ -7,11 +7,11 @@ module "databases" {
   landscape = var.landscape
   platform  = var.platform
   service   = var.service
-  module = each.value.name
+  module    = each.value.name
 
   # cloud
   project_id = var.neon_project_id
-  region = var.neon_region
+  region     = var.neon_region
 
   # database specific
   min_cpu = each.value.min_cpu
@@ -25,10 +25,10 @@ resource "infisical_secret" "db_databases" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_DATABASE__${upper(each.value.name)}__DATABASE"
-  value       = module.databases[each.key].database
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_DATABASE__${upper(each.value.name)}__DATABASE"
+  value        = module.databases[each.key].database
 }
 
 resource "infisical_secret" "db_hosts" {
@@ -37,10 +37,10 @@ resource "infisical_secret" "db_hosts" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_DATABASE__${upper(each.value.name)}__HOST"
-  value       = module.databases[each.key].host
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_DATABASE__${upper(each.value.name)}__HOST"
+  value        = module.databases[each.key].host
 }
 
 resource "infisical_secret" "db_passwords" {
@@ -49,10 +49,10 @@ resource "infisical_secret" "db_passwords" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_DATABASE__${upper(each.value.name)}__PASSWORD"
-  value       = module.databases[each.key].password
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_DATABASE__${upper(each.value.name)}__PASSWORD"
+  value        = module.databases[each.key].password
 }
 
 resource "infisical_secret" "db_users" {
@@ -61,9 +61,9 @@ resource "infisical_secret" "db_users" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_DATABASE__${upper(each.value.name)}__USER"
-  value       = module.databases[each.key].username
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_DATABASE__${upper(each.value.name)}__USER"
+  value        = module.databases[each.key].username
 }
 

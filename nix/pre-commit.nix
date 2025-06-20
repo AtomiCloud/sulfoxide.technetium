@@ -7,19 +7,18 @@ pre-commit-lib.run {
     # formatter
     treefmt = {
       enable = true;
+      package = formatter;
       excludes = [ "infra/.*(yaml|yml)" ];
     };
 
     # linters From https://github.com/cachix/pre-commit-hooks.nix
-    shellcheck = {
-      enable = false;
-    };
+    shellcheck.enable = false;
 
     a-sync = {
       enable = true;
       name = "Sync Static and Secrets";
       description = "Sync static and secrets";
-      entry = "${packages.bash}/bin/bash ./scripts/local/sync.sh";
+      entry = "${packages.atomiutils}/bin/bash ./scripts/local/sync.sh";
     };
 
     a-infisical = {
@@ -72,27 +71,29 @@ pre-commit-lib.run {
     a-enforce-exec = {
       enable = true;
       name = "Enforce Shell Script executable";
-      entry = "${packages.coreutils}/bin/chmod +x";
+      entry = "${packages.atomiutils}/bin/chmod +x";
       files = ".*sh$";
       language = "system";
       pass_filenames = true;
     };
 
-    a-tfsec = {
+    a-tflint = {
       enable = true;
-      name = "Terraform Security";
-      description = "Static analyzer for terraform security";
-      entry = "${packages.tfsec}/bin/tfsec .";
+      name = "Terraform Lint with tflint";
+      description = "Lints terraform files";
+      entry = "${packages.infralint}/bin/tflint --recursive --chdir platforms";
       files = ".*tf";
       language = "system";
       pass_filenames = false;
     };
-
-  };
-
-  settings = {
-    treefmt = {
-      package = formatter;
+    a-tfsec = {
+      enable = true;
+      name = "Terraform Security";
+      description = "Static analyzer for terraform security";
+      entry = "${packages.infralint}/bin/tfsec .";
+      files = ".*tf";
+      language = "system";
+      pass_filenames = false;
     };
   };
 }

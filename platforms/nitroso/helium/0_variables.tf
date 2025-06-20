@@ -9,9 +9,3 @@ variable "infisical_client_secret" {
   type        = string
   sensitive   = true
 }
-
-variable "tofu_backend" {
-  description = "Tofu Backend"
-  type        = string
-  sensitive   = true
-}

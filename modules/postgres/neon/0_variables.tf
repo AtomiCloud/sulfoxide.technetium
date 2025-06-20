@@ -30,7 +30,7 @@ variable "max_cpu" {
 }
 
 variable "project_id" {
-  type = string
+  type        = string
   description = "Neon Project ID"
 }
 

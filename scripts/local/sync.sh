@@ -9,4 +9,5 @@ folders=$(find . -type f -name "0_statics.tf" ! -path "./0_statics.tf" -exec dir
 # Copy the file "./*.auto.tfvars" to each found folder
 for folder in $folders; do
   cp ./*.auto.tfvars "$folder"
+  cp ./.tflint.hcl "$folder"
 done

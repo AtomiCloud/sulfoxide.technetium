@@ -13,7 +13,7 @@ output "access_key" {
 
 
 output "access_secret" {
-  value = sha256(cloudflare_api_token.token.value)
+  value       = sha256(cloudflare_api_token.token.value)
   sensitive   = true
   description = "Bucket Access Secret"
 }

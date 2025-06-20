@@ -14,45 +14,45 @@ variable "service" {
 
 # cloud specific
 variable "r2_region" {
-  default = "apac"
-  type    = string
+  default     = "apac"
+  type        = string
   description = "Buckets region"
 }
 
 variable "neon_region" {
-  default = "aws-ap-southeast-1"
-  type    = string
+  default     = "aws-ap-southeast-1"
+  type        = string
   description = "Databases region"
 }
 
 variable "upstash_region" {
-  default = "ap-southeast-1"
-  type    = string
+  default     = "ap-southeast-1"
+  type        = string
   description = "Caches region"
 }
 
 variable "cf_account_id" {
-  type = string
+  type        = string
   description = "Cloudflare account ID"
 }
 
 variable "neon_project_id" {
-  type = string
+  type        = string
   description = "Neon Project ID"
 }
 
 # general
 variable "prefix" {
-  type = string
+  type        = string
   description = "Prefix for all secrets"
-  default = "ATOMI"
+  default     = "ATOMI"
 }
 
 # database
 
 variable "databases" {
   type = map(object({
-    name = string
+    name    = string
     suspend = number
     min_cpu = number
     max_cpu = number
@@ -62,7 +62,7 @@ variable "databases" {
 # cache
 variable "caches" {
   type = map(object({
-    name = string
+    name     = string
     eviction = bool
   }))
 }

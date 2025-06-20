@@ -6,7 +6,4 @@ infisical_client_id = "{{ .Value }}"
 {{- if eq .Key "INFISICAL_CLIENT_SECRET" }}
 infisical_client_secret = "{{ .Value }}"
 {{- end }}
-{{- if eq .Key "TOFU_BACKEND" }}
-tofu_backend = "{{ .Value }}"
-{{- end }}
 {{- end }}

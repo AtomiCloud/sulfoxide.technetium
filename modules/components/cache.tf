@@ -9,9 +9,9 @@ module "caches" {
 
   # service tree
   landscape = var.landscape
-  platform = var.platform
-  service = var.service
-  module = each.value.name
+  platform  = var.platform
+  service   = var.service
+  module    = each.value.name
 
   eviction = each.value.eviction
 
@@ -22,10 +22,10 @@ resource "infisical_secret" "cache_endpoints" {
   for_each = var.caches
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_CACHE__${upper(each.value.name)}__ENDPOINTS__0"
-  value       = "${module.caches[each.key].host}:${module.caches[each.key].port}"
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_CACHE__${upper(each.value.name)}__ENDPOINTS__0"
+  value        = "${module.caches[each.key].host}:${module.caches[each.key].port}"
 }
 
 resource "infisical_secret" "cache_passwords" {
@@ -33,8 +33,8 @@ resource "infisical_secret" "cache_passwords" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_CACHE__${upper(each.value.name)}__PASSWORD"
-  value       = module.caches[each.key].password
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_CACHE__${upper(each.value.name)}__PASSWORD"
+  value        = module.caches[each.key].password
 }

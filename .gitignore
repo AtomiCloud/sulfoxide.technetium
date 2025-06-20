@@ -6,6 +6,9 @@
 **.tfstate
 **.tfstate.**
 **/secrets.tfvars
+.env
+*.env
+.zed/
 
 .pre-commit-config.yaml
 

@@ -8,7 +8,7 @@ locals {
     aws           = "ap-southeast-1"
   }
 
-  neon_org_id = "org-polished-math-85198882"
+  neon_org_id      = "org-polished-math-85198882"
   infisical_org_id = "d45d5d15-cdde-4a47-ba22-fbd34657732e"
 
   cloudflare = {
@@ -82,6 +82,20 @@ locals {
           description = "REST API for KKMO"
         }
       }
+    }
+
+    alcohol = {
+      name = "Alcohol"
+      slug = "alcohol"
+
+      services = {
+        zinc = {
+          name        = "API"
+          slug        = "zinc"
+          description = "API for Phinish.today"
+        }
+      }
+
     }
 
     nitroso = {
@@ -221,6 +235,16 @@ locals {
       name = "Sulfone"
       slug = "sulfone"
       services = {
+        iridium = {
+          name        = "CyanPrint CLI"
+          slug        = "iridium"
+          description = "Rust-base CLI for CyanPrint to orchestrate the templating"
+        }
+        boron = {
+          name        = "CyanPrint Executor"
+          slug        = "boron"
+          description = "Executor for CyanPrint to perform the actual templating"
+        }
         zinc = {
           name        = "CyanPrint Registry"
           slug        = "zinc"

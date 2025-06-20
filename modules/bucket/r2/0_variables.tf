@@ -15,13 +15,13 @@ variable "module" {
 }
 
 variable "region" {
-  default = "apac"
-  type    = string
+  default     = "apac"
+  type        = string
   description = "The region to deploy the R2 bucket in"
 }
 
 # cloudflare specific
 variable "account_id" {
-  type = string
+  type        = string
   description = "Cloudflare account ID"
 }

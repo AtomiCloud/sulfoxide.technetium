@@ -2,11 +2,11 @@
 
 set -eou pipefail
 
-
 # generate infisical folders
 echo "🛠️ Generate infisical config..."
 mkdir -p ~/.infisical
-infisical_json=$(cat <<EOF
+infisical_json=$(
+  cat <<EOF
 {
     "workspaceId": "1cfbdaa6-fff6-4e27-aa17-f0f4cf26da60",
     "defaultEnvironment": "suicune",
@@ -14,7 +14,7 @@ infisical_json=$(cat <<EOF
 }
 EOF
 )
-echo "${infisical_json}" > "$HOME/.infisical/.infisical.json"
+echo "${infisical_json}" >"$HOME/.infisical/.infisical.json"
 echo "✅ Infisical config is generated!"
 
 echo "🛠️ Listing AtomiCloud access credentials..."
@@ -26,11 +26,11 @@ combined_array="[]"
 
 # Iterate over each slug
 for slug in "${slugs[@]}"; do
-    # Execute the command with the current slug and get the JSON array
-    json_array=$(infisical export --env "$slug" -f json)
+  # Execute the command with the current slug and get the JSON array
+  json_array=$(infisical export --env "$slug" -f json)
 
-    # Merge the current JSON array into the combined array
-    combined_array=$(jq -s 'add' <(echo "$combined_array") <(echo "$json_array"))
+  # Merge the current JSON array into the combined array
+  combined_array=$(jq -s 'add' <(echo "$combined_array") <(echo "$json_array"))
 done
 
 # completed
@@ -38,13 +38,14 @@ echo "✅ AtomiCloud access credentials are listed!"
 
 # generating kubeconfig from access credentials
 echo "🛠️ Generating kubeconfig from access credentials..."
-jq -cr '.[].value' <<< "$combined_array" | while read -r element; do
-  config=$(jq -r '.config' <<< "$element")
-  name=$(jq -r '.name' <<< "$element")
-  server=$(jq -r '.server' <<< "$element")
-  token=$(jq -r '.bearerToken' <<< "$config")
-  ca_cert=$(jq -r '.tlsClientConfig.caData' <<< "$config")
-  kc=$(cat <<EOF
+jq -cr '.[].value' <<<"$combined_array" | while read -r element; do
+  config=$(jq -r '.config' <<<"$element")
+  name=$(jq -r '.name' <<<"$element")
+  server=$(jq -r '.server' <<<"$element")
+  token=$(jq -r '.bearerToken' <<<"$config")
+  ca_cert=$(jq -r '.tlsClientConfig.caData' <<<"$config")
+  kc=$(
+    cat <<EOF
 apiVersion: v1
 clusters:
   - cluster:
@@ -64,8 +65,8 @@ users:
     user:
       token: ${token}
 EOF
-)
-  echo "$kc" > "$HOME/.kube/atomiconfigs/${name}.yaml"
+  )
+  echo "$kc" >"$HOME/.kube/atomiconfigs/${name}.yaml"
 done
 
 # generating kubeconfig folders

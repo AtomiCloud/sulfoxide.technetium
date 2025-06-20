@@ -15,5 +15,6 @@ fi
 
 echo "⬇️ Downloading local secrets..."
 infisical export --template=./tfvars.tpl >*.auto.tfvars
+infisical export --template=./.env.tpl >.env
 ./scripts/local/sync.sh
 echo "✅ Secrets set up for local development!"

@@ -1,6 +1,6 @@
 module "pichu_components" {
   depends_on = [module.secret_of_secrets]
-  source = "../../../modules/components"
+  source     = "../../../modules/components"
 
   # service tree
   landscape = local.landscapes.pichu.slug
@@ -8,10 +8,10 @@ module "pichu_components" {
   service   = local.service.slug
 
   # cloud specific
-  r2_region = local.regions.cloudflare
-  neon_region = local.regions.neon
-  upstash_region = local.regions.upstash
-  cf_account_id = local.cloudflare.account_id
+  r2_region       = local.regions.cloudflare
+  neon_region     = local.regions.neon
+  upstash_region  = local.regions.upstash
+  cf_account_id   = local.cloudflare.account_id
   neon_project_id = neon_project.this.id
 
   # general
@@ -24,7 +24,7 @@ module "pichu_components" {
   }
   caches = {
     main = {
-      name = "main"
+      name     = "main"
       eviction = true
     }
   }

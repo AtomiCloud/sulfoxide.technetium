@@ -2,12 +2,7 @@
 with packages;
 {
   system = [
-    coreutils
-    sd
-    bash
-    jq
-    yq-go
-    gawk
+    atomiutils
   ];
 
   dev = [
@@ -17,8 +12,7 @@ with packages;
   ];
 
   main = [
-    opentofu
-    terraform
+    infrautils
   ];
 
   lint = [
@@ -27,8 +21,6 @@ with packages;
 
     # additional linters
     infisical
-    terraform-docs
-    tfsec
-    tflint
+    infralint
   ];
 }

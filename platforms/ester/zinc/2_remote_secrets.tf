@@ -5,7 +5,7 @@ provider "infisical" {
 }
 
 data "infisical_projects" "sulfoxide_technetium" {
-  slug  = "${local.platforms.sulfoxide.slug}-${local.platforms.sulfoxide.services.technetium.slug}"
+  slug = "${local.platforms.sulfoxide.slug}-${local.platforms.sulfoxide.services.technetium.slug}"
 }
 
 data "infisical_secrets" "sulfoxide_technetium" {
@@ -24,5 +24,5 @@ provider "cloudflare" {
 
 provider "upstash" {
   api_key = data.infisical_secrets.sulfoxide_technetium.secrets["UPSTASH_API_KEY"].value
-  email = "kirinnee97@gmail.com"
+  email   = "kirinnee97@gmail.com"
 }

@@ -3,9 +3,11 @@ version: '3'
 vars:
   TF: tofu
 
+dotenv:
+  - .env
+
 includes:
   setup: tasks/Taskfile.setup.yaml
-
   # ester
   ester:argon:
     taskfile: tasks/Taskfile.landscape.yaml
@@ -35,10 +37,24 @@ includes:
       DIR: platforms/nitroso/zinc
 
   # sulfone
+  sulfone:argon:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/sulfone/argon
+  sulfone:boron:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/sulfone/boron
   sulfone:zinc:
     taskfile: tasks/Taskfile.landscape.yaml
     vars:
       DIR: platforms/sulfone/zinc
+
+  # alcohol
+  alcohol:zinc:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/alcohol/zinc
 
 tasks:
   kubectl:
@@ -49,3 +65,7 @@ tasks:
     desc: Sync static and secrets
     cmds:
       - ./scripts/local/sync.sh
+  lint:
+    desc: Run pre-commit hooks
+    cmds:
+      - ./scripts/ci/pre-commit.sh

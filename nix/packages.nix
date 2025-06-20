@@ -1,36 +1,25 @@
-{ pkgs, atomi, pkgs-2405, pkgs-230927, pkgs-240810 }:
+{ pkgs, atomi, pkgs-2411 }:
 let
-
   all = {
     atomipkgs = (
       with atomi;
       {
         inherit
+          atomiutils
+          infrautils
+          infralint
           sg
           pls;
       }
     );
-    pkgs230927 = (
-      with pkgs-230927;
-      {
-         inherit terraform;
-      }
-    );
-    pkgs240810 = (
-      with pkgs-240810;
+
+    pkgs2411 = (
+      with pkgs-2411;
       {
         inherit
-          coreutils
-          sd
-          bash
-          jq
-          yq-go
-          gawk
 
           # fmt
           treefmt
-          opentofu
-
 
           # dev
           git
@@ -41,21 +30,12 @@ let
 
           # lint
           gitlint
-          shellcheck
-          terraform-docs
-          tfsec
-          tflint;
-        }
-    );
-    pkgs2405 = (
-      with pkgs-2405;
-      {
+          shellcheck;
       }
     );
+
   };
 in
 with all;
 atomipkgs //
-pkgs240810 //
-pkgs230927 //
-pkgs2405
+pkgs2411

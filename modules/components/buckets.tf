@@ -21,10 +21,10 @@ resource "infisical_secret" "bucket_access_keys" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__ACCESSKEY"
-  value       = module.buckets[each.key].access_key
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__ACCESSKEY"
+  value        = module.buckets[each.key].access_key
 }
 
 resource "infisical_secret" "bucket_buckets" {
@@ -33,10 +33,10 @@ resource "infisical_secret" "bucket_buckets" {
 
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__BUCKET"
-  value       = module.buckets[each.key].name
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__BUCKET"
+  value        = module.buckets[each.key].name
 }
 
 resource "infisical_secret" "bucket_secret_keys" {
@@ -44,10 +44,10 @@ resource "infisical_secret" "bucket_secret_keys" {
   for_each = var.buckets
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__SECRETKEY"
-  value       = module.buckets[each.key].access_secret
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__SECRETKEY"
+  value        = module.buckets[each.key].access_secret
 }
 
 resource "infisical_secret" "bucket_read_endpoints" {
@@ -55,10 +55,10 @@ resource "infisical_secret" "bucket_read_endpoints" {
   for_each = var.buckets
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__READ__HOST"
-  value       = module.buckets[each.key].read_endpoint
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__READ__HOST"
+  value        = module.buckets[each.key].read_endpoint
 }
 
 resource "infisical_secret" "bucket_write_endpoints" {
@@ -66,9 +66,9 @@ resource "infisical_secret" "bucket_write_endpoints" {
   for_each = var.buckets
 
   workspace_id = data.infisical_projects.this.id
-  env_slug    = var.landscape
-  folder_path = "/"
-  name        = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__WRITE__HOST"
-  value       = module.buckets[each.key].write_endpoint
+  env_slug     = var.landscape
+  folder_path  = "/"
+  name         = "${var.prefix}_BLOCKSTORAGE__${upper(each.value.name)}__WRITE__HOST"
+  value        = module.buckets[each.key].write_endpoint
 }
 
