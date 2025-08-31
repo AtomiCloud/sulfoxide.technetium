@@ -55,6 +55,10 @@ includes:
     taskfile: tasks/Taskfile.landscape.yaml
     vars:
       DIR: platforms/alcohol/zinc
+  alcohol:argon:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/alcohol/argon
 
 tasks:
   kubectl:

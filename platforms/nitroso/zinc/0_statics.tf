@@ -92,7 +92,13 @@ locals {
         zinc = {
           name        = "API"
           slug        = "zinc"
-          description = "API for Phinish.today"
+          description = "API for LazyTax.club"
+        }
+
+        argon = {
+          name        = "WebApp"
+          slug        = "argon"
+          description = "WebApp for LazyTax.club"
         }
       }
 

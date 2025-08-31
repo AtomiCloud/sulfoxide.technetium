@@ -18,6 +18,9 @@ module "raichu_components" {
   prefix = "ATOMI"
 
   buckets = {
+    main = {
+      name = "main"
+    }
   }
   caches = {
     main = {
