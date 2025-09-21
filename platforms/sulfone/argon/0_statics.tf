@@ -53,42 +53,16 @@ locals {
 
   platforms = {
 
-    ester = {
-      name = "Ester"
-      slug = "ester"
-
-      services = {
-        argon = {
-          name        = "KKMO Landing Page"
-          slug        = "argon"
-          description = "Landing page for KKMO"
-        }
-
-        helium = {
-          name        = "KKMO Web App"
-          slug        = "helium"
-          description = "KKMO Web Application, the web equivalent of the KKMO Mobile"
-        }
-
-        neon = {
-          name        = "KKMO Mobile App"
-          slug        = "neon"
-          description = "KKMO Mobile Application, the mobile equivalent of the KKMO Web"
-        }
-
-        zinc = {
-          name        = "KKMO API"
-          slug        = "zinc"
-          description = "REST API for KKMO"
-        }
-      }
-    }
-
     alcohol = {
       name = "Alcohol"
       slug = "alcohol"
 
       services = {
+        carbon = {
+          name        = "Root Chart"
+          slug        = "carbon"
+          description = "Root chart to deploy the whole of LazyTax"
+        }
         zinc = {
           name        = "API"
           slug        = "zinc"
@@ -235,7 +209,6 @@ locals {
         }
       }
     }
-
 
     sulfone = {
       name = "Sulfone"

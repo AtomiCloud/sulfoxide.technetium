@@ -8,16 +8,6 @@ dotenv:
 
 includes:
   setup: tasks/Taskfile.setup.yaml
-  # ester
-  ester:argon:
-    taskfile: tasks/Taskfile.landscape.yaml
-    vars:
-      DIR: platforms/ester/argon
-  ester:zinc:
-    taskfile: tasks/Taskfile.landscape.yaml
-    vars:
-      DIR: platforms/ester/zinc
-
   # nitroso
   nitroso:tin:
     taskfile: tasks/Taskfile.landscape.yaml
@@ -59,6 +49,10 @@ includes:
     taskfile: tasks/Taskfile.landscape.yaml
     vars:
       DIR: platforms/alcohol/argon
+  alcohol:carbon:
+    taskfile: tasks/Taskfile.landscape.yaml
+    vars:
+      DIR: platforms/alcohol/carbon
 
 tasks:
   kubectl:

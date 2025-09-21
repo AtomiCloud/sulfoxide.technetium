@@ -18,24 +18,19 @@ module "pichu_components" {
   prefix = "ATOMI"
 
   buckets = {
-    main = {
-      name = "main"
+    auth = {
+      name = "auth"
     }
   }
   caches = {
-    main = {
-      name     = "main"
-      eviction = true
-    }
   }
   databases = {
-    main = {
-      name = "main"
+    auth = {
+      name = "auth"
 
       suspend = 300
       min_cpu = 0.25
       max_cpu = 2
-
     }
   }
 }
