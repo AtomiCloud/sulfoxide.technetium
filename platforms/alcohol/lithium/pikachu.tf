@@ -18,9 +18,6 @@ module "pikachu_components" {
   prefix = "ATOMI"
 
   buckets = {
-    main = {
-      name = "auth"
-    }
   }
   caches = {
   }

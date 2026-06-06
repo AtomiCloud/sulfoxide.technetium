@@ -18,9 +18,6 @@ module "pichu_components" {
   prefix = "ATOMI"
 
   buckets = {
-    auth = {
-      name = "auth"
-    }
   }
   caches = {
   }

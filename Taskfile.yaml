@@ -49,10 +49,10 @@ includes:
     taskfile: tasks/Taskfile.landscape.yaml
     vars:
       DIR: platforms/alcohol/argon
-  alcohol:carbon:
+  alcohol:lithium:
     taskfile: tasks/Taskfile.landscape.yaml
     vars:
-      DIR: platforms/alcohol/carbon
+      DIR: platforms/alcohol/lithium
 
 tasks:
   kubectl:

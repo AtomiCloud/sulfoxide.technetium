@@ -63,6 +63,11 @@ locals {
           slug        = "carbon"
           description = "Root chart to deploy the whole of LazyTax"
         }
+        lithium = {
+          name        = "Logto Auth"
+          slug        = "lithium"
+          description = "Auth Engine for LazyTax"
+        }
         zinc = {
           name        = "API"
           slug        = "zinc"
